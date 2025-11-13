@@ -1,0 +1,340 @@
+﻿:root {
+    --color-dark-blue: #0A192F;
+    --color-mid-blue: #112240;
+    --color-cyan: #64FFDA;
+    --color-light-cyan: #A6E3E9;
+    --color-white: #CCD6F6;
+    --shadow-cyan: 0 0 5px var(--color-cyan), 0 0 10px var(--color-cyan);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--color-dark-blue);
+    color: var(--color-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* --- 2. Live Animated Background: Floating Bubbles/Particles --- */
+.background-animation::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Creates a subtle noise/particle effect */
+    background: radial-gradient(circle, var(--color-mid-blue) 0%, transparent 70%);
+    opacity: 0.1;
+    z-index: -1;
+    animation: background-move 60s infinite linear;
+}
+
+@keyframes background-move {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+/* --- General Section Styling --- */
+section {
+    padding: 80px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    font-size: 2.5em;
+    color: var(--color-cyan);
+    margin-bottom: 40px;
+    text-align: center;
+    border-bottom: 2px solid var(--color-mid-blue);
+    padding-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+/* --- 1. Header Section --- */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 70vh;
+    text-align: center;
+    background: transparent;
+}
+
+/* --- 3. Main Title (Name) & Neon Hover Effect --- */
+.neon-title {
+    font-size: 4em;
+    font-weight: 700;
+    color: var(--color-white);
+    transition: all 0.3s ease-in-out;
+    cursor: default;
+    padding: 10px 20px;
+    display: inline-block;
+    letter-spacing: 2px;
+}
+
+.neon-title:hover {
+    color: var(--color-cyan);
+    transform: scale(1.05);
+    text-shadow: var(--shadow-cyan);
+}
+
+/* --- 3. Subtitle (Role) & Typing Animation --- */
+.typing-text {
+    font-size: 1.8em;
+    color: var(--color-light-cyan);
+    margin-top: 10px;
+    font-weight: 300;
+}
+
+#typewriter {
+    /* Cursor blinking effect */
+    border-right: 2px solid var(--color-cyan);
+    animation: blink-caret 0.75s step-end infinite;
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: var(--color-cyan); }
+}
+
+/* --- 4. Skills Section (Animated Slider) --- */
+.skills-section {
+    background-color: var(--color-mid-blue);
+    overflow: hidden; /* Important for the horizontal slider */
+}
+
+.slider-container {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    padding: 20px 0;
+}
+
+.slider {
+    display: inline-flex;
+    animation: scroll-skills 30s linear infinite;
+    padding-right: 20px; /* To prevent cutting off the loop transition */
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 40px;
+    transition: transform 0.3s;
+    user-select: none;
+    cursor: default;
+    min-width: 120px;
+}
+
+.skill-item:hover {
+    transform: translateY(-5px);
+    color: var(--color-cyan);
+}
+
+.skill-item img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 5px rgba(100, 255, 218, 0.5));
+}
+
+@keyframes scroll-skills {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Halfway point for the duplicated content */
+}
+
+/* --- 5. Projects Section (Cards) --- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background-color: var(--color-mid-blue);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    border-top: 3px solid var(--color-dark-blue);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(100, 255, 218, 0.2);
+    border-top-color: var(--color-cyan);
+}
+
+.project-card h3 {
+    color: var(--color-cyan);
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--color-cyan);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-bottom 0.3s;
+}
+
+.card-link:hover {
+    border-bottom: 1px solid var(--color-cyan);
+}
+
+/* --- 6. Interactive Bot --- */
+.interactive-bot {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.bot-icon-container {
+    width: 60px;
+    height: 60px;
+    background-color: var(--color-cyan);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(100, 255, 218, 0.8);
+    transition: transform 0.3s ease;
+}
+
+.bot-icon-container:hover {
+    transform: scale(1.1);
+}
+
+.bot-icon-container i {
+    color: var(--color-dark-blue);
+    width: 30px;
+    height: 30px;
+}
+
+/* Bot Hover Message */
+.bot-hover-message {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    background-color: var(--color-mid-blue);
+    color: var(--color-white);
+    padding: 8px 15px;
+    border-radius: 5px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    transform: translateY(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    border-left: 3px solid var(--color-cyan);
+}
+
+.bot-icon-container:hover + .bot-hover-message {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Chat Box */
+.chat-box {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 320px;
+    height: 400px;
+    background-color: var(--color-mid-blue);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.1);
+    transform-origin: bottom right;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+}
+
+.chat-box.open {
+    transform: scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.chat-header {
+    padding: 15px;
+    background-color: var(--color-dark-blue);
+    color: var(--color-cyan);
+    font-weight: bold;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom: 1px solid #000;
+}
+
+.chat-body {
+    flex-grow: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.chat-body p {
+    margin-bottom: 20px;
+}
+
+#start-button {
+    background-color: var(--color-cyan);
+    color: var(--color-dark-blue);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    box-shadow: 0 0 5px var(--color-cyan);
+}
+
+#start-button:hover {
+    background-color: var(--color-light-cyan);
+}
+
+
+/* --- Responsiveness --- */
+@media (max-width: 768px) {
+    .neon-title {
+        font-size: 3em;
+    }
+    .typing-text {
+        font-size: 1.5em;
+    }
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    .interactive-bot {
+        bottom: 20px;
+        right: 20px;
+    }
+    .chat-box {
+        width: 300px;
+        height: 350px;
+        bottom: 70px;
+        right: 0;
+    }
+}
